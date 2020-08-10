@@ -32,7 +32,7 @@ As mentioned in the introduction, the **\<extension\>** elements are optional an
 |spaceWxAdvisory|SpaceWeatherAdvisoryType|
 |spaceWxAdvisory|SpaceWeatherAnalysisType|
 |spaceWxAdvisory|SpaceWeatherRegionType|
-|taf|AerodromeAirTemperatureForecastTAFType|
+|taf|AerodromeAirTemperatureForecastType|
 |taf|MeteorologicalAerodromeForecastType|
 |taf|TAFType|
 |tropicalCycloneAdvisory|TropicalCycloneAdvisoryType|
