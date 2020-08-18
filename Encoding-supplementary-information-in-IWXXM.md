@@ -46,7 +46,7 @@ As mentioned previously, the **\<extension\>** elements are optional and appear 
 |volcanicAshAdvisory|WindObservedOrEstimatedType|
 
 The optional **\<extension\>** elements appear at the end of each IWXXM type listed.  To illustrate,
-```
+```xml
 <METAR>
     <issueTime></issueTime>
     <aerodrome></aerodrome>
@@ -57,7 +57,7 @@ The optional **\<extension\>** elements appear at the end of each IWXXM type lis
 </METAR>
 ```
 
-```
+```xml
 <CloudLayer>
     <amount/>
     <base/>
@@ -66,7 +66,7 @@ The optional **\<extension\>** elements appear at the end of each IWXXM type lis
 </CloudLayer>
 ```
 And all of these complex types *can* have an unlimited number of **\<extension\>** elements appended to their ends.
-```
+```xml
 <AerodromeWindShear>
     <runway></runway>
     <extension></extension>
