@@ -16,7 +16,7 @@ The 'elementFormDefault' attribute set to 'qualified' means that any component d
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace='http://www.weather.gov.xx/iwxxm-xx/1.0'>
 </xs:schema>
 ```
-To properly encode the variability of a cloud base, an XML complex type, called 'CloudBaseVariabilityType', will contain two components: the highest and lowest values observed.  To describe these values fully, one should provide the unit of measure associated with these values.  To faciliate this, one can make use of, and is strongly encouraged to do so, existing types that can: 1) express a value; 2) provide a unit-of-measure attribute.  The GML XML package has just the type: [MeasureType](http://www.datypic.com/sc/niem21/t-gml32_MeasureType.html). To use GML components, it needs to be *imported* into the schema:
+To properly encode the variability of a cloud base, an XML complex type, called 'CloudBaseVariabilityType', will contain two components: the highest and lowest values observed.  To describe these values fully, one should provide the unit of measure associated with these values.  To faciliate this, one can make use of, and is strongly encouraged to do so, existing types that can: 1) express a value; 2) provide a unit-of-measure attribute.  The GML XML package has just the type: [LengthType](http://www.datypic.com/sc/niem21/t-gml32_LengthType.html). To use GML components, it needs to be *imported* into the schema:
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace='http://www.weather.gov.xx/iwxxm-xx/1.0'>
   <xs:import namespace='http://www.opengis.net/gml/3.2' schemaLocation='http://schemas.opengis.net/gml/3.2.1/gml.xsd'/>
