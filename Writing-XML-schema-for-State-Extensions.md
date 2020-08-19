@@ -1,9 +1,9 @@
-Although the IWXXM **\<extension\>** elements allows for arbitrary XML content to appear within them, in order for the IWXXM document to be considered valid, all XML content within it must refer to a schema. Consumers of IWXXM documents require a copy of all schemas used to construct the document in order to perform validation. Thus, if a State disseminates IWXXM documents containing extension elements, the schema on which the extension content is based must be made available. This can be easily accomplished by posting the schema files on a web page in a similar manner as the [WMO](https://schemas.wmo.int/iwxxm/3.0) or the [United States](https://nws.weather.gov/schemas/iwxxm-us/3.0) for IWXXM consumers to download.
+Although the IWXXM **\<extension\>** elements allows for arbitrary XML content to appear within them, in order for the IWXXM document to be considered valid, all XML content within it must refer to a schema. Consumers of IWXXM documents require a copy of all schemas used to construct the document in order to perform validation. Therefore if a State disseminates IWXXM documents containing extension elements, the schema on which the extension content is based must be made available. This can be easily accomplished by posting the schema files on a web page in a similar manner as the [WMO](https://schemas.wmo.int/iwxxm/3.0) or the [United States](https://nws.weather.gov/schemas/iwxxm-us/3.0) for IWXXM consumers to download.
 
-This wiki page is not a comprehensive "How to create an XML schema" guide--there are plenty of [tutorials](https://www.w3schools.com/xml/schema_intro.asp) on the internet for that.
+This wiki page is not a comprehensive "How to create an XML schema" guide--there are plenty of tutorials on the internet and books for that.
 
 It is important that a unique [namespace](https://en.wikipedia.org/wiki/XML_namespace) for the State extension types is declared.  The character string is assigned to the **targetNamespace** attribute in the **\<schema\>** element. This effectively 'tags' all of the XML types that the State defines within the schema file. There is no formal guidance or regulation regarding the targetNamespace string, only that it be unique.
-## A practical example
+## A simple example
 To illustrate a State extension schema, let's write one containing an XML type that encodes the variability of a cloud base height.
 
 Start with an empty schema:
@@ -53,7 +53,7 @@ Now that a new XML complex type has been created, a variable of that type needs 
             <xs:element name="high" type="gml:MeasureType"/>
         </xs:sequence>
     </xs:complexType>
-    <xs:element name="cloudBaseVariability" type="ns1:CloudBaseVariabilityType"/>
+    <xs:element name="CloudBaseVariability" type="ns1:CloudBaseVariabilityType"/>
 </xs:schema>
 ```
 Finally, although optional, it is helpful to consumers of the State's IWXXM documents to provide documentation on the components of the extension schema.  Presumably, much of the text would come from the State's governance documentation for the Annex 3 product.
@@ -75,7 +75,7 @@ Finally, although optional, it is helpful to consumers of the State's IWXXM docu
             </xs:element>
         </xs:sequence>
     </xs:complexType>
-    <xs:element name="cloudBaseVariability" type="ns1:CloudBaseVariabilityType">
+    <xs:element name="CloudBaseVariability" type="ns1:CloudBaseVariabilityType">
         <xs:annotation>
             <xs:documentation>Variable cloud base height shall be reported if base varies significantly during the sampling period of the report.
 Considered significant if cloud base is less than 1000 [ft_i] and varies more than 200 ft;
@@ -85,3 +85,4 @@ Considered significant if cloud base is less than 1000 [ft_i] and varies more th
     </xs:element>
 </xs:schema>
 ```
+With this schema now completed and posted on the Internet, the State can disseminate their IWXXM documents containing supplementary content.
