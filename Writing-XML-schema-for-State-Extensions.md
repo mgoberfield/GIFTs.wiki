@@ -32,7 +32,7 @@ To be clear as to which components belong to which namespace, define some namesp
 Now we can use GML components in creating the desired complex type:
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.weather.gov.xx/iwxxm-xx/1.0"
-    xmlns:ns1="http://www.weather.gov.xx/iwxxm/1.0" xmlns:gml="http://www.opengis.net/gml/3.2">
+    xmlns:ns1="http://www.weather.gov.xx/iwxxm-xx/1.0" xmlns:gml="http://www.opengis.net/gml/3.2">
     <xs:import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
     <xs:complexType name="CloudBaseVariabilityType">
         <xs:sequence>
@@ -45,7 +45,7 @@ Now we can use GML components in creating the desired complex type:
 Now that a new XML complex type has been created, a variable of that type needs to be defined, cloudBaseVariability, so that it can be used within the IWXXM **\<extension\>** element.  
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.weather.gov.xx/iwxxm-xx/1.0"
-    xmlns:ns1="http://www.weather.gov.xx/iwxxm/1.0" xmlns:gml="http://www.opengis.net/gml/3.2">
+    xmlns:ns1="http://www.weather.gov.xx/iwxxm-xx/1.0" xmlns:gml="http://www.opengis.net/gml/3.2">
     <xs:import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
     <xs:complexType name="CloudBaseVariabilityType">
         <xs:sequence>
@@ -59,7 +59,7 @@ Now that a new XML complex type has been created, a variable of that type needs 
 Finally, although optional, it is helpful to consumers of the State's IWXXM documents to provide documentation on the components of the extension schema.  Presumably much of the text could come from the State's governance documentation for the Annex 3 product.
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.weather.gov.xx/iwxxm-xx/1.0"
-    xmlns:ns1="http://www.weather.gov.xx/iwxxm/1.0" xmlns:gml="http://www.opengis.net/gml/3.2">
+    xmlns:ns1="http://www.weather.gov.xx/iwxxm-xx/1.0" xmlns:gml="http://www.opengis.net/gml/3.2">
     <xs:import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
     <xs:complexType name="CloudBaseVariabilityType">
         <xs:sequence>
