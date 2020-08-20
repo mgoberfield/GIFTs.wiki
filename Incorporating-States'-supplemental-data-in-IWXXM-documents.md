@@ -1,5 +1,5 @@
 ### Using State Extensions in IWXXM 
-With the IWXXM Extensions published and accessible via Internet, supplemental content can be included in the IWXXM documents the State produces and disseminates.
+With the IWXXM Extensions published and accessible via the Internet, supplemental content can be included in the IWXXM documents the State produces and disseminates.
 
 Continuing the example of providing supplemental data on the variablility of a cloud layer, the resulting IWXXM XML can appear like so,
 ```xml
