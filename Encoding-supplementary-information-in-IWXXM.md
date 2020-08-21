@@ -1,5 +1,5 @@
 ## Introduction
-Annex 3 to the Convention on International Civil Aviation allows for supplementary information to appear in the meteorological products described therein.  In addition, a number of States have filed differences with the ICAO indicating one or more deviations from the standards and recommended practices described for these products. The IWXXM data model accounts for these situations by providing **\<extension\>** elements in many of the schemas' complex XML types.  These elements allow States to include non-Annex 3 and supplemental content in their IWXXM documents.  This wiki describes how to use them and shows an example of their use.
+Annex 3 to the Convention on International Civil Aviation allows for supplementary information to appear in the meteorological products described therein.  In addition, a number of States have filed differences with the ICAO indicating one or more deviations from the standards and recommended practices described for these products. The IWXXM data model accounts for these situations by providing **\<extension\>** elements in many of the schemas' complex XML types.  These elements allow States to include non-Annex 3 and supplemental content in their IWXXM documents.  This wiki describes how to use them with an example of their use.
 
 ### The IWXXM \<extension\> elements
 As mentioned previously, the **\<extension\>** elements are optional and appear in many of complex XML types defined in the schemas.  The following table indicates which IWXXM complex types contain the element.
@@ -74,9 +74,9 @@ And all of these complex types can have an unlimited number of **\<extension\>**
 </AerodromeWindShear>
 ```
 
-With so many places to include supplementary or non-Annex 3 content in the IWXXM document, there is considerable freedom as to where the additional information can appear. However, as the producer of the IWXXM documents, the decisions should not be arbitrary and common sense should be the guide in narrowing down which IWXXM complex type needs to contain the additional data.
+With so many places to include supplementary or non-Annex 3 content in the IWXXM document, there is considerable freedom as to where the additional information can appear. However, as the producer of the IWXXM documents, the decisions should not be arbitrary and common sense should be the guide in narrowing down which IWXXM element needs to contain the additional data.
 
-For instance, if the aerodrome observer measures a cloud base height that, during the measurement period, varies significantly around a mean value, then the CloudLayerType is likely the most logical placement of such information within the IWXXM document. Alternatively, some supplemental data may not be good candidates for inclusion into one of the specialized complex types.  An example would be to indicate a loss of information due to a sensor or instrumentation failure.  In such cases, the failed sensor or instrument can be reported in the **\<extension\>** element at the end of the MeteorologicalAerodromeObservationType or METARType.
+For instance, if the aerodrome observer measures a cloud base height that, during the measurement period, varies significantly around a mean value, then the element CloudLayer (which is of CloudLayer**Type**) is likely the most logical placement of such information within the IWXXM document. Alternatively, some supplemental data may not be good candidates for inclusion into one of the specialized complex types.  An example would be to indicate a loss of information due to a sensor or instrumentation failure.  In such cases, the failed sensor or instrument can be reported in the **\<extension\>** element at the end of the MeteorologicalAerodromeObservation or METAR which are of MeteorologicalAerodromeObservationType and METARType, respectively.
 
 The next objective is to write the XML complex type(s) needed to encode these data.
 ## Writing XML schema for State extensions
@@ -98,13 +98,13 @@ The 'elementFormDefault' attribute set to 'qualified' means that any component d
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace='http://www.weather.gov.xx/iwxxm-xx/1.0'>
 </xs:schema>
 ```
-To properly encode the variability of a cloud base, an XML complex type, called 'CloudBaseVariabilityType', will contain two components: the highest and lowest values observed.  To describe these values fully, one should provide the unit of measure associated with these values.  To faciliate this, one can make use of, and is strongly encouraged to do so, existing types that can: 1) express a value; 2) provide a unit-of-measure attribute.  The GML XML package has just the type: [LengthType](http://www.datypic.com/sc/niem21/t-gml32_LengthType.html). To use GML components, it needs to be *imported* into the schema:
+To properly encode the variability of a cloud base, an XML complex type, called 'CloudBaseVariabilityType', will contain two components: the highest and lowest values observed.  To describe these values fully, one should provide the unit of measure associated with these values.  To faciliate this, one can make use of--and is strongly encouraged to do so--existing types that can: 1) express a value; 2) provide a unit-of-measure attribute.  The GML XML package has just the type: [LengthType](http://www.datypic.com/sc/niem21/t-gml32_LengthType.html). To use GML components, it needs to be *imported* into the schema:
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace='http://www.weather.gov.xx/iwxxm-xx/1.0'>
   <xs:import namespace='http://www.opengis.net/gml/3.2' schemaLocation='http://schemas.opengis.net/gml/3.2.1/gml.xsd'/>
 </xs:schema>
 ```
-To be clear as to which components belong to which namespace, define some namespace *prefixes* to indicate this. Putting these prefixes in the **\<xs:schema\>** element provides file-wide scope.
+To be clear as to which components belong to which namespace, let's define some namespace *prefixes* to indicate this. Putting these prefixes in the **\<xs:schema\>** element provides file-wide scope.
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace='http://www.weather.gov.xx/iwxxm-xx/1.0'
  xmlns:ns1='http://www.weather.gov.xx/iwxxm-xx/1.0' xmlns:gml='http://www.opengis.net/gml/3.2'>
@@ -124,7 +124,7 @@ Now we can use GML components in creating the desired complex type:
     </xs:complexType>
 </xs:schema>
 ```
-Now that a new XML complex type has been created, a variable of that type needs to be defined, cloudBaseVariability, so that it can be used within the IWXXM **\<extension\>** element.
+Now that a new XML complex type has been created, a variable of that type needs to be defined, CloudBaseVariability, so that it can be used within the IWXXM **\<extension\>** element.
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.weather.gov.xx/iwxxm-xx/1.0"
     xmlns:ns1="http://www.weather.gov.xx/iwxxm-xx/1.0" xmlns:gml="http://www.opengis.net/gml/3.2">
@@ -168,11 +168,10 @@ Considered significant if cloud base is less than 1000 [ft_i] and varies more th
 </xs:schema>
 ```
 With this schema now completed and posted on the Internet, the State can disseminate their IWXXM documents containing supplementary content.
-
 ## Using State Extensions in IWXXM 
 With the State's extensions published in a schema file and accessible via the Internet, supplemental content can be included in the IWXXM documents the State produces and disseminates.
 
-Continuing the example of providing supplemental data on the variablility of a cloud layer, the resulting IWXXM XML can appear like so,
+Continuing the example of providing supplemental data on the variabilility of a cloud layer's base height, the resulting IWXXM XML can appear like so,
 ```xml
 <iwxxm:cloud>
     <iwxxm:AerodromeCloud>
