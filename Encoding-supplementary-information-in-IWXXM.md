@@ -78,11 +78,9 @@ With so many places to include supplementary or non-Annex 3 content in the IWXXM
 
 For instance, if the aerodrome observer measures a cloud base height that, during the measurement period, varies significantly around a mean value, then the CloudLayerType is likely the most logical placement of such information within the IWXXM document. Alternatively, some supplemental data may not be good candidates for inclusion into one of the specialized complex types.  An example would be to indicate a loss of information due to a sensor or instrumentation failure.  In such cases, the failed sensor or instrument can be reported in the **\<extension\>** element at the end of the MeteorologicalAerodromeObservationType or METARType.
 
-Now supposing that you've identified which IWXXM complex types will contain the supplemental or non-Annex 3 content, the next objective is to write the XML complex type(s) needed to encode these data.
-
-##Writing XML schema for State extensions
-
-Although the IWXXM **\<extension\>** elements allows for arbitrary XML content to appear within them, in order for the IWXXM document to be considered valid, all XML content within it must refer to a schema. Consumers of IWXXM documents require a copy of all schemas used to construct the document in order to perform validation. Therefore if a State disseminates IWXXM documents containing extension elements, the schema on which the extension content is based must be made available. This can be easily accomplished by posting the schema files on a web page in a similar manner as the [WMO](https://schemas.wmo.int/iwxxm/3.0) or the [United States](https://nws.weather.gov/schemas/iwxxm-us/3.0) for IWXXM consumers to download.
+The next objective is to write the XML complex type(s) needed to encode these data.
+## Writing XML schema for State extensions
+Although the IWXXM **\<extension\>** elements allows for arbitrary XML content to appear within them, in order for the IWXXM document to be considered valid, all XML content within it must refer to a _schema_. Consumers of IWXXM documents require a copy of all schemas used to construct the document in order to perform validation. Therefore if a State disseminates IWXXM documents containing extension elements, the schema on which the extension content is based must be made available. This can be easily accomplished by posting the schema files on a web page in a similar manner as the [WMO](https://schemas.wmo.int/iwxxm/3.0) or the [United States](https://nws.weather.gov/schemas/iwxxm-us/3.0) for IWXXM consumers to download.
 
 This wiki page is not a comprehensive "How to create an XML schema" guide--there are plenty of tutorials on the internet and books for that. This is a very concise introduction of how a State can get started in creating one.
 
@@ -171,8 +169,8 @@ Considered significant if cloud base is less than 1000 [ft_i] and varies more th
 ```
 With this schema now completed and posted on the Internet, the State can disseminate their IWXXM documents containing supplementary content.
 
-### Using State Extensions in IWXXM 
-With the IWXXM Extensions published and accessible via the Internet, supplemental content can be included in the IWXXM documents the State produces and disseminates.
+## Using State Extensions in IWXXM 
+With the State's extensions published in a schema file and accessible via the Internet, supplemental content can be included in the IWXXM documents the State produces and disseminates.
 
 Continuing the example of providing supplemental data on the variablility of a cloud layer, the resulting IWXXM XML can appear like so,
 ```xml
